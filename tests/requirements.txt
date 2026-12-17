@@ -1,2 +1,4 @@
-pytest>=8
-esptool>=4.5
+# Paquetes de Python que necesitan las pruebas automáticas.
+# Se instalan con: pip install -r tests/requirements.txt
+pytest>=8      # el programa que ejecuta las pruebas
+esptool>=4.5   # herramienta de Espressif para preparar la imagen de memoria

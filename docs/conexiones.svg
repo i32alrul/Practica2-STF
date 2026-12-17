@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 800" width="1100" height="800" font-family="Helvetica, Arial, sans-serif">
+  <!-- Fondo blanco para que se vea igual en el modo claro y oscuro de GitHub -->
+  <rect x="0" y="0" width="1100" height="800" rx="12" fill="#ffffff"/>
+
+  <!-- Títulos -->
+  <text x="40" y="140" font-size="17" font-weight="bold" fill="#111">Montaje de los tres termistores</text>
+  <text x="40" y="162" font-size="12" fill="#444">Divisor de tensión: NTC 10 kΩ + resistencia fija 10 kΩ</text>
+  <text x="560" y="52" font-size="14" font-weight="bold" fill="#111" text-anchor="middle">ESP32 DevKit V1 (30 pines)</text>
+
+  <!-- ============================ CABLES ============================ -->
+  <g fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Termistor 1 -->
+    <path d="M250 272 H418 a7 7 0 0 1 14 0 H456" stroke="#2a9d3a"/>          <!-- señal: D34 -->
+    <path d="M250 310 H410 V408 H456" stroke="#d62828"/>                      <!-- alimentación: D25 -->
+    <!-- Termistor 3 -->
+    <path d="M250 404 H380 V340 H403 a7 7 0 0 1 14 0 H456" stroke="#2a9d3a"/> <!-- señal: D32 -->
+    <path d="M250 442 H456" stroke="#d62828"/>                                <!-- alimentación: D26 -->
+    <!-- Termistor 2 (a la derecha de la placa) -->
+    <path d="M860 530 H720 V30 H425 V306 H456" stroke="#2a9d3a"/>             <!-- señal: D35 -->
+    <path d="M860 578 H664" stroke="#d62828"/>                                <!-- alimentación: D15 -->
+    <path d="M1060 578 V612 H664" stroke="#222"/>                             <!-- masa: GND derecho -->
+    <!-- Masa común de los termistores 1 y 3 -->
+    <path d="M40 310 H22 V720 H420 V612 H456" stroke="#222"/>
+    <path d="M40 442 H22" stroke="#222"/>
+  </g>
+  <circle cx="22" cy="442" r="4" fill="#222"/>
+
+  <!-- ============================ PLACA ============================ -->
+  <rect x="440" y="60" width="240" height="630" rx="10" fill="#1f2a44"/>
+  <!-- Módulo ESP32-WROOM-32 con su antena -->
+  <rect x="508" y="78" width="104" height="252" rx="4" fill="#2d3a5c"/>
+  <path d="M520 92 h80 v10 h-72 v10 h72 v10 h-72" fill="none" stroke="#c8a24a" stroke-width="2"/>
+  <rect x="514" y="140" width="92" height="180" rx="3" fill="#c9ccd1"/>
+  <text x="560" y="225" font-size="13" font-weight="bold" fill="#333" text-anchor="middle">ESP32</text>
+  <text x="560" y="243" font-size="11" fill="#333" text-anchor="middle">WROOM-32</text>
+  <!-- Conector USB -->
+  <rect x="530" y="680" width="60" height="28" rx="3" fill="#9ca3af"/>
+  <text x="560" y="699" font-size="11" fill="#111" text-anchor="middle">USB</text>
+  <!-- LED de la placa junto al pin D2 -->
+  <rect x="596" y="539" width="12" height="9" rx="2" fill="#3b82f6"/>
+
+  <!-- Pines del lado izquierdo (de arriba abajo) -->
+  <g font-family="Consolas, Menlo, monospace" font-size="13" fill="#e5e7eb">
+    <text x="468" y="174">EN</text>
+    <text x="468" y="208">VP</text>
+    <text x="468" y="242">VN</text>
+    <text x="468" y="276" font-weight="bold" fill="#7ee08a">D34</text>
+    <text x="468" y="310" font-weight="bold" fill="#7ee08a">D35</text>
+    <text x="468" y="344" font-weight="bold" fill="#7ee08a">D32</text>
+    <text x="468" y="378">D33</text>
+    <text x="468" y="412" font-weight="bold" fill="#ff8a8a">D25</text>
+    <text x="468" y="446" font-weight="bold" fill="#ff8a8a">D26</text>
+    <text x="468" y="480">D27</text>
+    <text x="468" y="514">D14</text>
+    <text x="468" y="548">D12</text>
+    <text x="468" y="582">D13</text>
+    <text x="468" y="616" font-weight="bold" fill="#ffffff">GND</text>
+    <text x="468" y="650">VIN</text>
+  </g>
+  <!-- Pines del lado derecho (de arriba abajo) -->
+  <g font-family="Consolas, Menlo, monospace" font-size="13" fill="#e5e7eb" text-anchor="end">
+    <text x="652" y="174">D23</text>
+    <text x="652" y="208">D22</text>
+    <text x="652" y="242">TX0</text>
+    <text x="652" y="276">RX0</text>
+    <text x="652" y="310">D21</text>
+    <text x="652" y="344">D19</text>
+    <text x="652" y="378">D18</text>
+    <text x="652" y="412">D5</text>
+    <text x="652" y="446">TX2</text>
+    <text x="652" y="480">RX2</text>
+    <text x="652" y="514">D4</text>
+    <text x="652" y="548" font-weight="bold" fill="#93c5fd">D2</text>
+    <text x="652" y="582" font-weight="bold" fill="#ff8a8a">D15</text>
+    <text x="652" y="616" font-weight="bold" fill="#ffffff">GND</text>
+    <text x="652" y="650">3V3</text>
+  </g>
+  <!-- Agujeros de los pines -->
+  <g fill="#d4af37" stroke="#8a6d1d" stroke-width="1">
+    <circle cx="456" cy="170" r="6"/><circle cx="456" cy="204" r="6"/><circle cx="456" cy="238" r="6"/>
+    <circle cx="456" cy="272" r="6"/><circle cx="456" cy="306" r="6"/><circle cx="456" cy="340" r="6"/>
+    <circle cx="456" cy="374" r="6"/><circle cx="456" cy="408" r="6"/><circle cx="456" cy="442" r="6"/>
+    <circle cx="456" cy="476" r="6"/><circle cx="456" cy="510" r="6"/><circle cx="456" cy="544" r="6"/>
+    <circle cx="456" cy="578" r="6"/><circle cx="456" cy="612" r="6"/><circle cx="456" cy="646" r="6"/>
+    <circle cx="664" cy="170" r="6"/><circle cx="664" cy="204" r="6"/><circle cx="664" cy="238" r="6"/>
+    <circle cx="664" cy="272" r="6"/><circle cx="664" cy="306" r="6"/><circle cx="664" cy="340" r="6"/>
+    <circle cx="664" cy="374" r="6"/><circle cx="664" cy="408" r="6"/><circle cx="664" cy="442" r="6"/>
+    <circle cx="664" cy="476" r="6"/><circle cx="664" cy="510" r="6"/><circle cx="664" cy="544" r="6"/>
+    <circle cx="664" cy="578" r="6"/><circle cx="664" cy="612" r="6"/><circle cx="664" cy="646" r="6"/>
+  </g>
+  <text x="700" y="548" font-size="12" fill="#444">LED de la placa (GPIO2)</text>
+
+  <!-- ====================== MÓDULOS DE LOS TERMISTORES ====================== -->
+  <!-- Termistor 1 -->
+  <g>
+    <rect x="40" y="232" width="210" height="112" rx="8" fill="#f6f7f9" stroke="#9aa3af"/>
+    <text x="52" y="252" font-size="13" font-weight="bold" fill="#111">Termistor 1</text>
+    <g fill="none" stroke="#333" stroke-width="2">
+      <path d="M40 310 H60 M110 310 H165 M215 310 H250 M140 310 V272 H250"/>
+      <rect x="60" y="302" width="50" height="16" fill="#fff"/>
+      <rect x="165" y="302" width="50" height="16" fill="#fff"/>
+      <path d="M160 326 L220 294 H228"/>
+    </g>
+    <circle cx="140" cy="310" r="4" fill="#333"/>
+    <text x="85" y="337" font-size="11" fill="#333" text-anchor="middle">10 kΩ</text>
+    <text x="190" y="337" font-size="11" fill="#333" text-anchor="middle">NTC</text>
+  </g>
+  <!-- Termistor 3 -->
+  <g>
+    <rect x="40" y="372" width="210" height="112" rx="8" fill="#f6f7f9" stroke="#9aa3af"/>
+    <text x="52" y="392" font-size="13" font-weight="bold" fill="#111">Termistor 3</text>
+    <g fill="none" stroke="#333" stroke-width="2">
+      <path d="M40 442 H60 M110 442 H165 M215 442 H250 M140 442 V404 H250"/>
+      <rect x="60" y="434" width="50" height="16" fill="#fff"/>
+      <rect x="165" y="434" width="50" height="16" fill="#fff"/>
+      <path d="M160 458 L220 426 H228"/>
+    </g>
+    <circle cx="140" cy="442" r="4" fill="#333"/>
+    <text x="85" y="469" font-size="11" fill="#333" text-anchor="middle">10 kΩ</text>
+    <text x="190" y="469" font-size="11" fill="#333" text-anchor="middle">NTC</text>
+  </g>
+  <!-- Termistor 2 -->
+  <g>
+    <rect x="860" y="490" width="220" height="150" rx="8" fill="#f6f7f9" stroke="#9aa3af"/>
+    <text x="872" y="510" font-size="13" font-weight="bold" fill="#111">Termistor 2</text>
+    <g fill="none" stroke="#333" stroke-width="2">
+      <path d="M860 578 H885 M935 578 H990 M1040 578 H1060 M965 578 V530 H860"/>
+      <rect x="885" y="570" width="50" height="16" fill="#fff"/>
+      <rect x="990" y="570" width="50" height="16" fill="#fff"/>
+      <path d="M880 594 L940 562 H948"/>
+    </g>
+    <circle cx="965" cy="578" r="4" fill="#333"/>
+    <text x="910" y="560" font-size="11" fill="#333" text-anchor="middle">NTC</text>
+    <text x="1015" y="560" font-size="11" fill="#333" text-anchor="middle">10 kΩ</text>
+  </g>
+
+  <!-- ============================ LEYENDA ============================ -->
+  <g font-size="13" fill="#222">
+    <line x1="40" y1="752" x2="80" y2="752" stroke="#d62828" stroke-width="3"/>
+    <text x="90" y="756">Alimentación: el GPIO enciende el termistor solo mientras se mide</text>
+    <line x1="40" y1="776" x2="80" y2="776" stroke="#2a9d3a" stroke-width="3"/>
+    <text x="90" y="780">Señal: la tensión del punto medio, que lee el ADC</text>
+    <line x1="600" y1="752" x2="640" y2="752" stroke="#222" stroke-width="3"/>
+    <text x="650" y="756">Masa (GND), común a los tres</text>
+    <path d="M600 776 H622 a7 7 0 0 1 14 0 H640" fill="none" stroke="#555" stroke-width="2"/>
+    <text x="650" y="780">Cruce de cables sin conexión</text>
+  </g>
+</svg>

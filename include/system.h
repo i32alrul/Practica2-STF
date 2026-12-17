@@ -1,152 +1,149 @@
 /***********************************************************************
-* FILENAME : system.h            
+* ARCHIVO : system.h
 *
-* DESCRIPTION :
-*       Abstraction module to create systems that function as state machines. It allows the creation 
-*       of tasks that can be stopped in a controlled manner, and can safely change the state of the machine. 
+* QUÉ ES :
+*       Herramienta de la asignatura para organizar el programa como una
+*       "máquina de estados": el sistema siempre está en un estado (arrancando,
+*       normal, degradado...) y cambia de uno a otro cuando ocurre algo.
 *
-* PUBLIC FUNCTIONS :
-*       system_create
-*       system_register_state
-*       system_set_default_state
-*       system_task_start
-*       system_task_start_in_core
-*		system_task_stop
-*		
-* MACROS:
-*		STATE_MACHINE(system)
-*		STATE_MACHINE_BEGIN() /STATE_MACHINE_END()
-*		STATE(state)
-*		STATE_BEGIN()/STATE_END()
-*       SYSTEM_TASK(task)
-*		TASK_BEGIN()/TASK_END()
-*		TASK_ARGS
-*		TASK_LOOP()
-*		SWITCH_ST_FROM_TASK(state)
+*       También permite crear tareas que se pueden detener de forma ordenada:
+*       en lugar de "matar" una tarea de golpe, se le pide que pare, termina
+*       lo que estaba haciendo y avisa de que ha terminado.
 *
-* PUBLIC LICENSE :
+* CÓMO SE USA (resumen) :
+*       - system_create(): crea el sistema.
+*       - system_register_state(): da de alta cada estado posible.
+*       - system_set_default_state(): elige el estado inicial.
+*       - system_task_start() / system_task_start_in_core(): arranca una tarea.
+*       - system_task_stop(): pide a una tarea que pare y espera a que lo haga.
+*       - STATE_MACHINE, STATE(...), etc.: atajos para escribir la máquina de
+*         estados (ver main.c).
+*       - SYSTEM_TASK, TASK_BEGIN, TASK_LOOP, TASK_END: atajos para escribir
+*         una tarea (ver cualquier archivo task_*.c).
+*
+* LICENCIA :
 * Este código es de uso público y libre de modificar bajo los términos de la
 * Licencia Pública General GNU (GPL v3) o posterior. Se proporciona "tal cual",
 * sin garantías de ningún tipo.
 *
-* AUTHOR :   Dr. Fernando Leon (fernando.leon@uco.es) University of Cordoba
+* AUTOR :    Dr. Fernando Leon (fernando.leon@uco.es) University of Cordoba
 ******************************************************************************/
 
 #ifndef __SYSTEM_H__
 #define __SYSTEM_H__
 
+// Piezas de FreeRTOS: tareas y semáforos (ver la explicación más abajo).
 #include <freertos/FreeRTOS.h>
 #include <freertos/task.h>
 #include <freertos/semphr.h>
 
+// Bucle de eventos de ESP-IDF: un "tablón de avisos" al que se envían
+// peticiones de cambio de estado y que las atiende de una en una.
 #include <esp_event.h>
 
-// system
+// Un "semáforo" en programación es una señal que una tarea puede coger o
+// soltar. Sirve para avisar ("ya está") o para turnarse ("ahora me toca a mí").
+
+// Datos de un sistema (una máquina de estados).
 typedef struct
 {
-	char sys_id[16];                          // system id
-	SemaphoreHandle_t sys_st_mutex;          // mutex to change the system state
-	SemaphoreHandle_t sys_new_state;         // lock to wait a new state
-	uint8_t sys_state;                       // system current state
-	uint8_t sys_nstates;                     // number of states
-	esp_event_loop_handle_t sys_evt_loop;    // system event loop handler
-	esp_event_loop_args_t sys_evt_loop_args; // system event loop configuration
+	char sys_id[16];                          // nombre del sistema
+	SemaphoreHandle_t sys_st_mutex;          // turno para cambiar el estado
+	SemaphoreHandle_t sys_new_state;         // aviso de "hay un estado nuevo"
+	uint8_t sys_state;                       // estado actual
+	uint8_t sys_nstates;                     // cuántos estados hay registrados
+	esp_event_loop_handle_t sys_evt_loop;    // el tablón de avisos del sistema
+	esp_event_loop_args_t sys_evt_loop_args; // ajustes de ese tablón
 }system_t;
 
-// system tasks
+// Datos de control de una tarea.
 typedef struct
 {
-	system_t *system;
-	SemaphoreHandle_t sys_task_stop;
-	TaskHandle_t sys_task_handler;
-	void *sys_task_args;
+	system_t *system;                 // sistema al que pertenece (vacío si está parada)
+	SemaphoreHandle_t sys_task_stop;  // señal de "sigue funcionando"; al quitarla, la tarea para
+	TaskHandle_t sys_task_handler;    // identificador de la tarea en FreeRTOS
+	void *sys_task_args;              // datos que recibe la tarea al arrancar
 }system_task_t;
 
 /**
- * The function `system_create` creates a system object with a given ID and initializes its mutexes and
- * event loop.
- * 
- * @param sys A pointer to a structure of type system_t, which represents the system being created.
- * @param id The id parameter is a string that represents the unique identifier for the system. It is
- * used to name the system event loop task and is also copied into the sys_id field of the system_t
- * structure.
+ * Crea un sistema con el nombre indicado y prepara su tablón de avisos.
+ *
+ * @param sys  Dónde se guardan los datos del sistema.
+ * @param id   Nombre del sistema (menos de 16 letras).
  */
 void system_create(system_t* sys, const char* id);
 
-// system add state
 /**
- * The function `system_register_state` registers a system state with an event loop and increments the
- * number of states in the system.
- * 
- * @param sys A pointer to the system structure that contains information about the system.
- * @param st The parameter "st" is of type uint8_t, which means it is an unsigned 8-bit integer. It is
- * used to represent the state that is being registered in the system.
+ * Da de alta un estado posible del sistema. Solo se puede cambiar a estados
+ * que se hayan dado de alta.
+ *
+ * @param sys  El sistema.
+ * @param st   El estado (por ejemplo NORMAL_MODE).
  */
 void system_register_state(system_t *sys, uint8_t st);
 
-// system set default state
 /**
- * The function sets the default state of a system and gives a semaphore if it is not already taken.
- * 
- * @param sys A pointer to a structure of type system_t, which represents the system.
- * @param default_st The default state to set for the system.
+ * Elige el estado en el que empieza el sistema y lo pone en marcha.
+ *
+ * @param sys         El sistema.
+ * @param default_st  El estado inicial (en este proyecto, INIT).
  */
 void system_set_default_state(system_t *sys, uint8_t default_st);
 
-// system task start
 /**
- * The function __system_task_start initializes a system task by assigning the system, creating a mutex
- * to stop the task, and assigning the task arguments.
- * 
- * @param sys A pointer to the system structure that the task belongs to.
- * @param task The "task" parameter is a pointer to a structure of type "system_task_t". This structure
- * contains information about the task, such as its system and arguments.
- * @param args The "args" parameter is a void pointer that can be used to pass any additional arguments
- * or data to the task. It can be cast to the appropriate data type inside the task function to access
- * the passed arguments.
+ * Arranca una tarea en cualquiera de los dos núcleos.
+ *
+ * @param sys          Sistema al que pertenece la tarea.
+ * @param task         Dónde se guardan los datos de control de la tarea.
+ * @param function     La función que ejecutará la tarea.
+ * @param name         Nombre de la tarea (para los mensajes).
+ * @param stack_depth  Memoria de trabajo que se le reserva, en bytes.
+ * @param args         Datos que recibe la tarea al empezar.
+ * @param priority     Prioridad: si dos tareas quieren el procesador a la vez,
+ *                     gana la de número más alto.
  */
 void system_task_start(system_t *sys, system_task_t *task, TaskFunction_t function, const char * const name,
 					configSTACK_DEPTH_TYPE stack_depth, void* args, UBaseType_t priority);
 
 /**
- * The function `system_task_start_in_core` starts a system task on a specific core in FreeRTOS.
- * 
- * @param sys A pointer to the system structure that contains information about the system.
- * @param task A pointer to a system_task_t structure, which holds information about the task being
- * created.
- * @param function The function pointer to the task function that will be executed when the task is
- * started.
- * @param name The name of the task. It is a string that identifies the task and is used for debugging
- * and logging purposes.
- * @param stack_depth The stack depth parameter specifies the size of the stack allocated for the task.
- * It determines how much memory is reserved for the task to store its local variables and function
- * call stack. The value is specified in units of bytes.
- * @param args args is a pointer to any arguments that need to be passed to the task function. These
- * arguments can be of any data type and can be used by the task function to perform its operations.
- * @param priority The priority parameter is used to specify the priority level of the task being
- * created. It determines the order in which tasks are executed when there are multiple tasks ready to
- * run. The higher the priority value, the higher the priority of the task.
- * @param coreid The "coreid" parameter is used to specify the core on which the task should be pinned.
- * In a multi-core system, each core can execute tasks independently. By specifying the coreid, you can
- * control on which core the task will run. The valid values for coreid depend on the specific
+ * Igual que system_task_start, pero fijando el núcleo (0 o 1) en el que
+ * funcionará la tarea.
+ *
+ * @param coreid  Núcleo en el que se ejecuta la tarea.
  */
 void system_task_start_in_core(system_t *sys, system_task_t *task, TaskFunction_t function, const char * const name,
 					configSTACK_DEPTH_TYPE stack_depth, void* args, UBaseType_t priority, BaseType_t coreid);
 
-// system task stop 
 /**
- * The function stops a system task and deletes its handler and associated resources.
- * 
- * @param sys A pointer to the system structure that contains the task.
- * @param task A pointer to the system_task_t structure representing the task to be stopped.
- * @param timeout_ms The timeout_ms parameter is the maximum amount of time, in milliseconds, that the
- * function will wait for the task to stop before timing out.
+ * Pide a una tarea que se detenga y espera a que lo haga. Si en ese tiempo no
+ * se ha detenido (por ejemplo, porque está colgada), se elimina de todas
+ * formas. Por eso también sirve para quitar de en medio una tarea bloqueada.
+ *
+ * @param sys         El sistema.
+ * @param task        La tarea que se quiere detener.
+ * @param timeout_ms  Tiempo máximo de espera, en milisegundos.
  */
 void system_task_stop(system_t *sys, system_task_t *task, uint16_t timeout_ms);
 
+// ¿Está la tarea en marcha? Lo está si sigue apuntando a su sistema
+// (al detenerla, ese dato se borra).
 #define system_task_alive(sys, task) ((task)->system == (sys))
 
-// macros to develop the state machine system
+// ---------------------------------------------------------------------------
+// Atajos para escribir la máquina de estados (se usan en main.c).
+//
+// En la práctica se escribe así:
+//
+//     STATE_MACHINE(sistema) {
+//         STATE_MACHINE_BEGIN();
+//         STATE(INIT)        { STATE_BEGIN(); ...lo que se hace al entrar... STATE_END(); }
+//         STATE(NORMAL_MODE) { STATE_BEGIN(); ...                          STATE_END(); }
+//         STATE_MACHINE_END();
+//     }
+//
+// y funciona como un bucle infinito: cada 100 ms mira si hay un estado nuevo
+// y, si lo hay, ejecuta una vez el bloque de ese estado.
+// ---------------------------------------------------------------------------
 #define STATE_MACHINE(sys) while(1){if(xSemaphoreTake(sys.sys_new_state, pdMS_TO_TICKS(100)) == pdTRUE){switch (sys.sys_state)
 
 #define STATE_MACHINE_BEGIN()
@@ -159,20 +156,42 @@ void system_task_stop(system_t *sys, system_task_t *task, uint16_t timeout_ms);
 
 #define STATE_MACHINE_END() }}
 
-// macros to develop tasks
+// ---------------------------------------------------------------------------
+// Atajos para escribir una tarea (se usan en los archivos task_*.c).
+//
+//     SYSTEM_TASK(TASK_EJEMPLO)
+//     {
+//         TASK_BEGIN();           // obligatorio al principio
+//         ...preparación...
+//         TASK_LOOP()             // se repite mientras no se pida parar
+//         {
+//             ...trabajo de cada vuelta...
+//         }
+//         ...limpieza al parar...
+//         TASK_END();             // obligatorio al final
+//     }
+// ---------------------------------------------------------------------------
+
+// Cabecera de la función de una tarea.
 #define SYSTEM_TASK(fn) void fn(void *__ptr)
 
+// Recupera los datos de control de la tarea (la variable "__task").
 #define TASK_BEGIN() system_task_t *__task = (system_task_t*) __ptr
-		
-		
+
+// Avisa de que la tarea ya ha parado y se queda esperando a que la eliminen.
 #define TASK_END() xSemaphoreGive(__task->sys_task_stop);vTaskDelay(pdMS_TO_TICKS(50)); while(1) vTaskDelay(pdMS_TO_TICKS(50))
-//vTaskDelete(NULL)
-	
+
+// Los datos que recibió la tarea al arrancar.
 #define TASK_ARGS __task->sys_task_args
 
+// Bucle principal de la tarea: se repite mientras siga puesta la señal de
+// "sigue funcionando". Cuando alguien pide parar, la señal se quita y el
+// bucle termina al acabar la vuelta en curso.
 #define TASK_LOOP() while(uxSemaphoreGetCount(__task->sys_task_stop))
 
-// macros to switch state from a task
+// Pedir un cambio de estado: se deja el aviso en el tablón del sistema, y la
+// máquina de estados lo atiende. La primera forma se usa desde dentro de una
+// tarea; la segunda desde cualquier sitio que tenga acceso al sistema.
 #define SWITCH_ST_FROM_TASK(new_st)     esp_event_post_to(__task->system->sys_evt_loop, (esp_event_base_t) __task->system->sys_id, new_st, NULL, 0, portMAX_DELAY)
 #define SWITCH_ST(sys, new_st) esp_event_post_to((sys)->sys_evt_loop, (esp_event_base_t) (sys)->sys_id, new_st, NULL, 0, portMAX_DELAY)
 

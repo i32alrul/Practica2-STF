@@ -1,19 +1,24 @@
 /**********************************************************************
-* FILENAME : task_comprobador.c
+* ARCHIVO : task_comprobador.c
 *
-* DESCRIPTION :
-*       Diagnóstico de los tres sensores cada N periodos (P1): rango válido y
-*       discrepancias por parejas bajo la máscara. La lógica está en
-*       tmr_diagnosticar(). P2: latido en cada vuelta, y mientras el sistema
-*       está en RECOVERY_MODE el comprobador solo puede llevarlo a ERROR
-*       (la salida de RECOVERY la decide el supervisor).
+* QUÉ HACE :
+*       Cada N medidas recibe las tres lecturas y decide si algún sensor
+*       falla: mira si cada lectura está en un rango razonable y compara los
+*       sensores de dos en dos (las cuentas están en tmr_diagnosticar(), en
+*       tmr.c). Según el resultado, pide pasar a NORMAL_MODE, DEGRADED_MODE
+*       o ERROR, y le cuenta el diagnóstico al Monitor.
 *
-* PUBLIC LICENSE :
+*       Novedades de la P2: avisa de que sigue viva (latido) y respeta el
+*       estado RECOVERY_MODE: mientras el sistema se está recuperando, el
+*       comprobador solo puede llevarlo a ERROR. Decidir que la recuperación
+*       ha terminado le corresponde al supervisor.
+*
+* LICENCIA :
 * Este código es de uso público y libre de modificar bajo los términos de la
 * Licencia Pública General GNU (GPL v3) o posterior. Se proporciona "tal cual",
 * sin garantías de ningún tipo.
 *
-* AUTHOR :   Dr. Fernando Leon (fernando.leon@uco.es) University of Cordoba
+* AUTOR :    Dr. Fernando Leon (fernando.leon@uco.es) University of Cordoba
 ******************************************************************************/
 
 #include <stdio.h>
@@ -38,42 +43,50 @@ SYSTEM_TASK(TASK_COMPROBADOR)
     TASK_BEGIN();
     ESP_LOGI(TAG,"Task Comprobador running");
 
+    // Datos recibidos al arrancar (ver main.c).
     task_comprobador_args_t* ptr_args = (task_comprobador_args_t*) TASK_ARGS;
-    RingbufHandle_t* rbuf_in = ptr_args->rbuf_in;   // Viene del Sensor
-    RingbufHandle_t* rbuf_out = ptr_args->rbuf_out; // Va hacia el Monitor
-    uint16_t mask = ptr_args->mask;
+    RingbufHandle_t* rbuf_in = ptr_args->rbuf_in;   // buzón de entrada (le escribe el Sensor)
+    RingbufHandle_t* rbuf_out = ptr_args->rbuf_out; // buzón de salida (el del Monitor)
+    uint16_t mask = ptr_args->mask;                 // bits que se comparan
 
     size_t length;
     void *ptr_in;
     void *ptr_out;
     sensor_to_comprobador_msg_t *msg_in;
     monitor_msg_t msg_out;
-    uint16_t a, b, c;
-    char motivo[48];
+    uint16_t a, b, c;          // las tres lecturas
+    char motivo[48];           // texto del motivo del cambio de estado
 
     TASK_LOOP()
     {
+        // "Sigo viva" para el supervisor.
         latido(T_COMPROBADOR);
 
+        // Se espera un mensaje del Sensor durante medio segundo como mucho.
+        // Si no llega, se vuelve al principio del bucle (y se late otra vez).
         ptr_in = xRingbufferReceive(*rbuf_in, &length, pdMS_TO_TICKS(500));
         if (ptr_in == NULL) {
             continue;
         }
 
+        // Se copian las tres lecturas y se libera el hueco del buzón.
         msg_in = (sensor_to_comprobador_msg_t *) ptr_in;
         a = msg_in->temp1;
         b = msg_in->temp2;
         c = msg_in->temp3;
         vRingbufferReturnItem(*rbuf_in, ptr_in);
 
+        // Diagnóstico: qué sensor falla y a qué estado hay que pasar.
         tmr_diag_t d = tmr_diagnosticar(a, b, c, mask);
 
+        // Si el diagnóstico ha cambiado, se avisa por telemetría con las lecturas.
         if (d.defectuoso != ckpt_sensor_defectuoso) {
             telemetria_enviar(TLM_EVT, "DIAG,%u,%u,%u,%u", d.defectuoso, a, b, c);
         }
+        // Se apunta para el checkpoint.
         ckpt_sensor_defectuoso = d.defectuoso;
 
-        // Se informa al Monitor del diagnóstico
+        // Se informa al Monitor del diagnóstico.
         msg_out.source = MSG_FROM_COMPROBADOR;
         msg_out.payload.sensor_defectuoso = d.defectuoso;
         if (xRingbufferSendAcquire(*rbuf_out, &ptr_out, sizeof(monitor_msg_t), pdMS_TO_TICKS(100)) == pdTRUE)
@@ -86,12 +99,15 @@ SYSTEM_TASK(TASK_COMPROBADOR)
             ESP_LOGW(TAG, "Buffer hacia monitor lleno");
         }
 
-        // Cambio de estado (solo si es distinto del actual)
+        // ¿Se puede pedir el cambio de estado? Solo si el sistema está en
+        // NORMAL o DEGRADED, o si lo que se pide es ERROR (un fallo grave
+        // manda siempre, salvo que ya se esté en ERROR).
         uint8_t actual = __task->system->sys_state;
         bool permitido = (actual == NORMAL_MODE || actual == DEGRADED_MODE)
                       || (d.nuevo_estado == ERROR && actual != ERROR);
         if (permitido && actual != d.nuevo_estado)
         {
+            // Se redacta el motivo para el registro.
             if (d.nuevo_estado == NORMAL_MODE) {
                 snprintf(motivo, sizeof(motivo), "los tres sensores coinciden");
             } else if (d.nuevo_estado == DEGRADED_MODE) {
@@ -99,7 +115,8 @@ SYSTEM_TASK(TASK_COMPROBADOR)
             } else {
                 snprintf(motivo, sizeof(motivo), "fallo critico de sensores");
             }
-            // En fallo crítico se da tiempo al Monitor a imprimir el aviso
+            // Antes de pasar a ERROR se esperan 200 ms para que el Monitor
+            // tenga tiempo de escribir el aviso de fallo crítico.
             if (d.nuevo_estado == ERROR) {
                 vTaskDelay(pdMS_TO_TICKS(200));
             }
