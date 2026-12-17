@@ -461,5 +461,5 @@ Practica2-STF/
 ---
 
 Práctica 2 de **Sistemas Tolerantes a Fallos (STF)**, Universidad de Córdoba.
+Desarrollo de la práctica: Lucía Alba Rueda y Alejandro Gómez Amaro.
 Framework base de máquina de estados y tareas (`system.c`/`system.h`): Dr. Fernando León.
-Distribuido bajo licencia GNU GPL v3 o posterior.
