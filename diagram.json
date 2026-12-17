@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "author": "Equipo STF",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-ntc-temperature-sensor", "id": "ntc1", "top": -120, "left": 200, "attrs": { "temperature": "25" } },
+    { "type": "wokwi-ntc-temperature-sensor", "id": "ntc2", "top": -40, "left": 200, "attrs": { "temperature": "25" } },
+    { "type": "wokwi-ntc-temperature-sensor", "id": "ntc3", "top": 40, "left": 200, "attrs": { "temperature": "25" } }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+    [ "ntc1:VCC", "esp:D25", "red", [] ],
+    [ "ntc1:OUT", "esp:D34", "green", [] ],
+    [ "ntc1:GND", "esp:GND.1", "black", [] ],
+    [ "ntc2:VCC", "esp:D15", "red", [] ],
+    [ "ntc2:OUT", "esp:D35", "green", [] ],
+    [ "ntc2:GND", "esp:GND.1", "black", [] ],
+    [ "ntc3:VCC", "esp:D26", "red", [] ],
+    [ "ntc3:OUT", "esp:D32", "green", [] ],
+    [ "ntc3:GND", "esp:GND.1", "black", [] ]
+  ],
+  "dependencies": {}
+}

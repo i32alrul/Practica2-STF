@@ -1,11 +1,10 @@
 /**********************************************************************
-* FILENAME : task_votador.c       
+* FILENAME : task_votador.c
 *
-* DESCRIPTION : 
-* Tarea encargada de procesar las lecturas en binario de los tres termistores
-* y obtener un valor resultante por votación mayoritaria bit a bit, que se
-* envía al Monitor. Una máscara binaria indica qué bits participan en la
-* votación; el resto permanecen a 0 en el resultado.
+* DESCRIPTION :
+*       Votación mayoritaria bit a bit de las tres lecturas (P1). La lógica
+*       está en tmr_votar() para poder probarla con el KAT del supervisor.
+*       P2: latido en cada vuelta e inyección de fallos de cuelgue.
 *
 * PUBLIC LICENSE :
 * Este código es de uso público y libre de modificar bajo los términos de la
@@ -25,19 +24,20 @@
 #include <esp_log.h>
 
 #include "config.h"
+#include "tmr.h"
+#include "supervision.h"
+#include "fallos.h"
 
-static const char *TAG = "STF_P1:task_votador";
+static const char *TAG = "STF_P2:task_votador";
 
 SYSTEM_TASK(TASK_VOTADOR)
 {
     TASK_BEGIN();
     ESP_LOGI(TAG,"Task Votador running");
 
-    // Recibe y desempaqueta los argumentos (los dos buffers)
     task_votador_args_t* ptr_args = (task_votador_args_t*) TASK_ARGS;
     RingbufHandle_t* rbuf_in = ptr_args->rbuf_in;   // Viene del Sensor
     RingbufHandle_t* rbuf_out = ptr_args->rbuf_out; // Va hacia el Monitor
-    // >>> NUEVO (P1-3 paso 5): máscara de bits que participan en la votación
     uint16_t mask = ptr_args->mask;
 
     size_t length;
@@ -45,48 +45,48 @@ SYSTEM_TASK(TASK_VOTADOR)
     void *ptr_out;
     sensor_to_votador_msg_t *msg_in;
     monitor_msg_t msg_out;
-
-    // Copias locales de las tres lecturas
     uint16_t a, b, c;
 
     ESP_LOGI(TAG, "Mascara de votacion: 0x%04X", mask);
 
-    // Loop
     TASK_LOOP()
     {
-        // Se bloquea esperando recibir temp1, temp2 y temp3 desde la tarea Sensor
-        ptr_in = xRingbufferReceive(*rbuf_in, &length, pdMS_TO_TICKS(1000));
+        // >>> P2: fallo inyectado. La tarea sigue existiendo pero deja de
+        // trabajar y de latir, como si se hubiera quedado bloqueada.
+        if (fallo_activo(F_VOTADOR_CUELGA | F_VOTADOR_CUELGA_SIEMPRE)) {
+            ESP_LOGW(TAG, "[VOT] votador colgado (fallo inyectado)");
+            while (fallo_activo(F_VOTADOR_CUELGA | F_VOTADOR_CUELGA_SIEMPRE)) {
+                vTaskDelay(pdMS_TO_TICKS(100));
+            }
+        }
 
-        if (ptr_in != NULL) 
+        latido(T_VOTADOR);
+
+        ptr_in = xRingbufferReceive(*rbuf_in, &length, pdMS_TO_TICKS(500));
+        if (ptr_in != NULL)
         {
             msg_in = (sensor_to_votador_msg_t *) ptr_in;
-
             a = msg_in->temp1;
             b = msg_in->temp2;
             c = msg_in->temp3;
-
-            // Libera el espacio del buffer de entrada
             vRingbufferReturnItem(*rbuf_in, ptr_in);
 
-            // >>> MODIFICADO (P1-3 paso 5): votación mayoritaria bit a bit con máscara
             // V = ((a AND b) OR (a AND c) OR (b AND c)) AND mask
             msg_out.source = MSG_FROM_VOTADOR;
-            msg_out.payload.lsb_votado = ((a & b) | (a & c) | (b & c)) & mask;
-            // >>> FIN MODIFICACIÓN
+            msg_out.payload.lsb_votado = tmr_votar(a, b, c, mask);
 
-            // Envía únicamente el valor resultante a la tarea Monitor
-            if (xRingbufferSendAcquire(*rbuf_out, &ptr_out, sizeof(monitor_msg_t), pdMS_TO_TICKS(100)) == pdTRUE) 
+            if (xRingbufferSendAcquire(*rbuf_out, &ptr_out, sizeof(monitor_msg_t), pdMS_TO_TICKS(100)) == pdTRUE)
             {
                 memcpy(ptr_out, &msg_out, sizeof(monitor_msg_t));
                 xRingbufferSendComplete(*rbuf_out, ptr_out);
             }
-            else 
+            else
             {
                 ESP_LOGW(TAG, "Buffer hacia monitor lleno");
             }
-        } 
+        }
     }
-    
+
     ESP_LOGI(TAG,"Deteniendo la tarea ...");
     TASK_END();
 }

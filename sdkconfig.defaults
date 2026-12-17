@@ -1,0 +1,14 @@
+# Practica 2 STF: opciones de ESP-IDF que se aplican a todos los entornos.
+
+# Watchdog de tareas (TWDT): si una tarea suscrita (el supervisor) no lo
+# alimenta en 5 s, se produce un panic y el chip se reinicia. Tras el
+# arranque, esp_reset_reason() indica la causa (Parte 1, Apartado II).
+CONFIG_ESP_TASK_WDT_EN=y
+CONFIG_ESP_TASK_WDT_INIT=y
+CONFIG_ESP_TASK_WDT_PANIC=y
+CONFIG_ESP_TASK_WDT_TIMEOUT_S=5
+CONFIG_ESP_TASK_WDT_CHECK_IDLE_TASK_CPU0=y
+CONFIG_ESP_TASK_WDT_CHECK_IDLE_TASK_CPU1=y
+
+# Tras un panic, imprimir los registros y reiniciar
+CONFIG_ESP_SYSTEM_PANIC_PRINT_REBOOT=y

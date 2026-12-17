@@ -1,0 +1,7 @@
+# Simulación en Wokwi (extensión de VS Code o wokwi-cli) del firmware de la
+# placa real (entorno esp32dev, con ADC). Compilar antes con: pio run -e esp32dev
+# No verificado: ver la sección "Wokwi" del README.
+[wokwi]
+version = 1
+firmware = '.pio/build/esp32dev/firmware.bin'
+elf = '.pio/build/esp32dev/firmware.elf'

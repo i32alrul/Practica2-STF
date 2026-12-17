@@ -1,0 +1,2 @@
+pytest>=8
+esptool>=4.5

@@ -1,5 +1,6 @@
 #include "therm.h"
 #include <math.h>
+#include <esp_random.h>
 
 // MODIFICADO: Actualizamos la función para recibir y procesar el nuevo parámetro 'power_pin'
 esp_err_t therm_config(therm_t* thermistor, adc_oneshot_unit_handle_t adc, adc_channel_t channel, gpio_num_t power_pin) {
@@ -35,9 +36,17 @@ esp_err_t therm_config(therm_t* thermistor, adc_oneshot_unit_handle_t adc, adc_c
 }
 
 uint16_t therm_read_lsb(therm_t thermistor) {
+#ifdef STF_SIM_SENSORES
+    // >>> P2: sensores simulados para el emulador QEMU, que no emula el ADC.
+    // Unos 25 ºC (2072 LSB) con ±8 LSB de ruido: los tres caen en el mismo
+    // intervalo de la máscara 0x0FC0 (2048..2111), como tres sensores sanos.
+    (void) thermistor;
+    return (uint16_t)(2064 + (esp_random() % 17));
+#else
     int raw_value = 0;
     adc_oneshot_read(thermistor.adc_hdlr, thermistor.adc_channel, &raw_value);
     return (uint16_t)raw_value;
+#endif
 }
 
 float _therm_lsb2v(uint16_t lsb) {
