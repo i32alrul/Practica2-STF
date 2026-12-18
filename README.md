@@ -80,7 +80,11 @@ El registro completo de la sesión está en [`docs/demo/demo.log`](docs/demo/dem
 
 ## Montaje
 
-![Montaje del ESP32 con los tres termistores](docs/conexiones.svg)
+| Esquema de conexiones | Ilustración del montaje |
+|:--:|:--:|
+| ![Esquema de conexiones del ESP32 con los tres termistores](docs/conexiones.svg) | <img src="docs/montaje.jpg" alt="Ilustración del montaje en protoboard" width="420"> |
+
+*La imagen de la derecha es una ilustración generada por ordenador a partir del esquema, no una fotografía del montaje real.*
 
 Mismo montaje que la P1. La P2 no necesita nada nuevo, porque la telemetría y las órdenes van por el cable USB.
 
@@ -142,6 +146,7 @@ Practica2-STF/
 └── docs/
     ├── documentacion_tecnica.md   # Módulos, API, protocolos, estados y datos
     ├── conexiones.svg             # Esquema de montaje
+    ├── montaje.jpg                # Ilustración del montaje en protoboard
     └── demo/                      # Demostración: animación, capturas, log y scripts
 ```
 
