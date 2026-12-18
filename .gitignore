@@ -9,3 +9,6 @@ __pycache__/
 .pytest_cache/
 tests/_qemu/
 *.log
+
+# Herramientas instaladas localmente (entorno de Python y QEMU)
+.tools/
