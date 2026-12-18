@@ -1,0 +1,415 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:6276
+load:0x40078000,len:15716
+load:0x40080400,len:4
+ho 8 tail 4 room 4
+load:0x40080404,len:3860
+entry 0x40080634
+I (356) boot: ESP-IDF 5.4.0 2nd stage bootloader
+I (357) boot: compile time Dec 18 2026 11:01:50
+I (358) boot: Multicore bootloader
+I (376) boot: chip revision: v0.0
+I (379) boot.esp32: SPI Speed      : 40MHz
+I (379) boot.esp32: SPI Mode       : DIO
+I (380) boot.esp32: SPI Flash Size : 4MB
+I (391) boot: Enabling RNG early entropy source...
+I (403) boot: Partition Table:
+I (403) boot: ## Label            Usage          Type ST Offset   Length
+I (404) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (405) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (405) boot:  2 factory          factory app      00 00 00010000 00100000
+I (412) boot: End of partition table
+I (419) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0ce28h ( 52776) map
+I (496) esp_image: segment 1: paddr=0001ce50 vaddr=3ff80000 size=0001ch (    28) load
+I (517) esp_image: segment 2: paddr=0001ce74 vaddr=3ffb0000 size=024a8h (  9384) load
+I (540) esp_image: segment 3: paddr=0001f324 vaddr=40080000 size=00cf4h (  3316) load
+I (563) esp_image: segment 4: paddr=00020020 vaddr=400d0020 size=211d8h (135640) map
+I (596) esp_image: segment 5: paddr=00041200 vaddr=40080cf4 size=0e098h ( 57496) load
+I (622) boot: Loaded app from partition at offset 0x10000
+I (623) boot: Disabling RNG early entropy source...
+I (644) cpu_start: Multicore app
+I (667) cpu_start: Pro cpu start user code
+I (669) cpu_start: cpu freq: 160000000 Hz
+I (670) app_init: Application information:
+I (670) app_init: Project name:     Practica2
+I (670) app_init: App version:      38b4e18-dirty
+I (671) app_init: Compile time:     Dec 18 2026 11:01:05
+I (671) app_init: ELF file SHA256:  3eaf42984...
+I (672) app_init: ESP-IDF:          5.4.0
+I (672) efuse_init: Min chip rev:     v0.0
+I (673) efuse_init: Max chip rev:     v3.99 
+I (673) efuse_init: Chip rev:         v0.0
+I (674) heap_init: Initializing. RAM available for dynamic allocation:
+I (676) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (677) heap_init: At 3FFB2FC0 len 0002D040 (180 KiB): DRAM
+I (677) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (678) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (678) heap_init: At 4008ED8C len 00011274 (68 KiB): IRAM
+I (723) spi_flash: detected chip: gd
+I (734) spi_flash: flash io: dio
+I (755) main_task: Started on CPU0
+I (765) main_task: Calling app_main()
+I (765) STF_P2:main: Starting STF_P2 system
+I (775) gpio: GPIO[2]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+I (775) STF_P2:main: State: INIT
+I (1375) STF_P2:comandos: Task Comandos running
+I (1395) STF_P2:telemetria: Task Telemetria running
+I (1485) STF_P2:supervision: [RST] causa=POWERON arranques=1
+I (1515) STF_P2:supervision: [POST] votador OK
+I (1525) STF_P2:supervision: [POST] comprobador OK
+I (1525) STF_P2:supervision: [POST] crc16 OK
+$TLM,0,EVT,RESET,POWERON,1*9331
+I (1605) STF_P2:supervision: [POST] nvs OK
+I (1605) STF_P2:supervision: [POST] voto_checkpoint OK
+I (1605) STF_P2:supervision: [POST] resultado OK
+I (1615) STF_P2:checkpoint: [CKP] sin checkpoint, arranque en frio
+I (1615) STF_P2:main: starting tasks...
+I (1615) STF_P2:supervisor: Task Supervisor running
+$TLM,1,EVT,POST,OK*FED5
+I (1615) STF_P2:main: Done
+I (1625) STF_P2:main: [EST] INIT -> NORMAL_MODE (arranque en frio) t=943580 us
+I (1615) STF_P2:task_sensor: Task Sensor running
+W (1625) STF_P2:task_sensor: Sensores SIMULADOS (compilado con STF_SIM_SENSORES)
+I (1625) gpio: GPIO[25]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 
+I (1645) gpio: GPIO[15]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 
+I (1645) gpio: GPIO[26]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 
+I (1615) STF_P2:task_comprobador: Task Comprobador running
+$TLM,2,EST,INIT,NORMAL_MODE,arranque en frio*4ADD
+I (1625) STF_P2:task_votador: Task Votador running
+I (1665) STF_P2:task_votador: Mascara de votacion: 0x0FC0
+I (1615) STF_P2:task_monitor: Task Monitor running
+$TLM,3,LAT,1766,0,NORMAL_MODE*C98D
+I (2695) STF_P2:task_monitor: NORMAL_MODE: LSB = 2048 | T = 25.01 C | n = 1
+$TLM,4,MED,2048,25.01,1,NORMAL_MODE*CEAC
+$TLM,5,LAT,2825,1,NORMAL_MODE*A8DF
+I (3705) STF_P2:task_monitor: NORMAL_MODE: LSB = 2048 | T = 25.01 C | n = 2
+$TLM,6,MED,2048,25.01,2,NORMAL_MODE*1337
+I (4705) STF_P2:task_monitor: NORMAL_MODE: LSB = 2048 | T = 25.01 C | n = 3
+$TLM,7,MED,2048,25.01,3,NORMAL_MODE*5F4B
+$TLM,8,LAT,4037,3,NORMAL_MODE*0326
+I (5705) STF_P2:task_monitor: NORMAL_MODE: LSB = 2048 | T = 25.01 C | n = 4
+$TLM,9,MED,2048,25.01,4,NORMAL_MODE*EBF9
+I (5755) STF_P2:comandos: [CMD] !inject s2
+W (5755) STF_P2:comandos: [CMD] fallo sensor 2 ACTIVO
+$TLM,10,EVT,INJECT,s2*E711
+$TLM,11,LAT,5097,4,NORMAL_MODE*8001
+I (6695) STF_P2:task_monitor: NORMAL_MODE: LSB = 2048 | T = 25.01 C | n = 5
+$TLM,12,MED,2048,25.01,5,NORMAL_MODE*410B
+$TLM,13,LAT,6286,5,NORMAL_MODE*8C0A
+W (7695) STF_P2:main: [EST] NORMAL_MODE -> DEGRADED_MODE (falla el sensor 2) t=7017465 us
+$TLM,14,EVT,DIAG,2,2076,0,2079*DCA5
+$TLM,15,EST,NORMAL_MODE,DEGRADED_MODE,falla el sensor 2*AD7B
+$TLM,16,MED,2048,25.01,6,DEGRADED_MODE*E0C8
+$TLM,17,LAT,7546,6,DEGRADED_MODE*7A7A
+W (8695) STF_P2:task_monitor: DEGRADED_MODE: LSB = 2048 | T = 25.01 C | n = 7
+W (8695) STF_P2:task_monitor: AVISO: sustituir el sensor 2
+$TLM,18,MED,2048,25.01,7,DEGRADED_MODE*63F3
+$TLM,19,LAT,8806,7,DEGRADED_MODE*FD37
+W (9705) STF_P2:task_monitor: DEGRADED_MODE: LSB = 2048 | T = 25.01 C | n = 8
+W (9705) STF_P2:task_monitor: AVISO: sustituir el sensor 2
+$TLM,20,MED,2048,25.01,8,DEGRADED_MODE*5016
+I (9735) STF_P2:comandos: [CMD] !inject s2
+W (9735) STF_P2:comandos: [CMD] fallo sensor 2 INACTIVO
+$TLM,21,EVT,INJECT,s2*A1A0
+$TLM,22,LAT,9855,8,DEGRADED_MODE*4E63
+W (10705) STF_P2:task_monitor: DEGRADED_MODE: LSB = 2048 | T = 25.01 C | n = 9
+W (10705) STF_P2:task_monitor: AVISO: sustituir el sensor 2
+$TLM,23,MED,2048,25.01,9,DEGRADED_MODE*1520
+W (11705) STF_P2:task_monitor: DEGRADED_MODE: LSB = 2048 | T = 25.01 C | n = 10
+W (11705) STF_P2:task_monitor: AVISO: sustituir el sensor 2
+$TLM,24,MED,2048,25.01,10,DEGRADED_MODE*D0AB
+$TLM,25,LAT,11070,10,DEGRADED_MODE*69EF
+I (12065) STF_P2:checkpoint: [CKP] guardado muestra=10 seq=1
+$TLM,26,EVT,CKP_GUARDADO,10,1*4107
+I (12695) STF_P2:main: [EST] DEGRADED_MODE -> NORMAL_MODE (los tres sensores coinciden) t=12017622 us
+I (12705) STF_P2:task_monitor: NORMAL_MODE: LSB = 2048 | T = 25.01 C | n = 11
+$TLM,27,EVT,DIAG,0,2079,2073,2079*3E76
+$TLM,28,EST,DEGRADED_MODE,NORMAL_MODE,los tres sensores coinciden*07C3
+$TLM,29,MED,2048,25.01,11,NORMAL_MODE*48B1
+$TLM,30,LAT,12296,11,NORMAL_MODE*AD17
+I (13705) STF_P2:task_monitor: NORMAL_MODE: LSB = 2048 | T = 25.01 C | n = 12
+I (13705) STF_P2:comandos: [CMD] !inject bitflip
+$TLM,31,MED,2048,25.01,12,NORMAL_MODE*EF9E
+$TLM,32,EVT,INJECT,bitflip*16A8
+$TLM,33,LAT,13555,12,NORMAL_MODE*842F
+W (14705) STF_P2:task_monitor: [DUP] discrepancia 25.01 != 17.01, tercer calculo 25.01 -> T = 25.01
+I (14705) STF_P2:task_monitor: NORMAL_MODE: LSB = 2048 | T = 25.01 C | n = 13
+$TLM,34,EVT,DUPLEX,25.01,17.01,25.01*01FF
+$TLM,35,MED,2048,25.01,13,NORMAL_MODE*B21B
+$TLM,36,LAT,14556,13,NORMAL_MODE*2EB9
+I (15705) STF_P2:task_monitor: NORMAL_MODE: LSB = 2048 | T = 25.01 C | n = 14
+$TLM,37,MED,2048,25.01,14,NORMAL_MODE*7460
+I (15715) STF_P2:comandos: [CMD] !inject votador_cuelga
+$TLM,38,EVT,INJECT,votador_cuelga*D3D9
+W (16205) STF_P2:task_votador: [VOT] votador colgado (fallo inyectado)
+$TLM,39,LAT,15576,14,NORMAL_MODE*5D83
+$TLM,40,LAT,16615,14,NORMAL_MODE*500E
+$TLM,41,LAT,17656,14,NORMAL_MODE*89B5
+W (19115) STF_P2:supervisor: [SUP] votador:SIN LATIDO (3416 ms)
+$TLM,42,EVT,SIN_LATIDO,votador*2C6B
+W (19115) STF_P2:main: [EST] NORMAL_MODE -> RECOVERY_MODE (tarea sin latido) t=18435589 us
+$TLM,43,EST,NORMAL_MODE,RECOVERY_MODE,tarea sin latido*C282
+I (19175) STF_P2:task_votador: Deteniendo la tarea ...
+W (19175) STF_P2:supervisor: [SUP] votador:REINICIO 1/3
+I (19185) STF_P2:task_votador: Task Votador running
+I (19185) STF_P2:task_votador: Mascara de votacion: 0x0FC0
+W (19175) STF_P2:task_monitor: RECOVERY_MODE: LSB = 2048 | T = 25.01 C | n = 15
+W (19195) STF_P2:task_monitor: RECOVERY_MODE: LSB = 2048 | T = 25.01 C | n = 16
+W (19195) STF_P2:task_monitor: RECOVERY_MODE: LSB = 2048 | T = 25.01 C | n = 17
+$TLM,44,MED,2048,25.01,15,RECOVERY_MODE*9613
+$TLM,45,MED,2048,25.01,16,RECOVERY_MODE*F8EA
+$TLM,46,MED,2048,25.01,17,RECOVERY_MODE*D053
+$TLM,47,LAT,18785,17,RECOVERY_MODE*6923
+I (19675) STF_P2:supervisor: [SUP] votador:VIVO (11 ms tras el reinicio)
+I (19675) STF_P2:main: [EST] RECOVERY_MODE -> NORMAL_MODE (recuperacion completada) t=18993208 us
+$TLM,48,EVT,VIVO,votador*9634
+$TLM,49,EST,RECOVERY_MODE,NORMAL_MODE,recuperacion completada*ED15
+I (19705) STF_P2:task_monitor: NORMAL_MODE: LSB = 2048 | T = 25.01 C | n = 18
+$TLM,50,MED,2048,25.01,18,NORMAL_MODE*279E
+$TLM,51,LAT,19816,18,NORMAL_MODE*5419
+I (20695) STF_P2:task_monitor: NORMAL_MODE: LSB = 2048 | T = 25.01 C | n = 19
+I (20705) STF_P2:comandos: [CMD] !inject ckpt_corrupto 1
+$TLM,52,MED,2048,25.01,19,NORMAL_MODE*6E8E
+W (21075) STF_P2:checkpoint: [CKP] copia 1 corrompida (byte 8)
+$TLM,53,EVT,INJECT,ckpt_corrupto 1*A6D9
+$TLM,54,LAT,20945,19,NORMAL_MODE*773F
+I (21695) STF_P2:task_monitor: NORMAL_MODE: LSB = 2048 | T = 25.01 C | n = 20
+$TLM,55,MED,2048,25.01,20,NORMAL_MODE*37A8
+I (22115) STF_P2:comandos: [CMD] !inject reset
+W (22125) STF_P2:comandos: [CMD] reinicio software
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:6276
+load:0x40078000,len:15716
+load:0x40080400,len:4
+ho 8 tail 4 room 4
+load:0x40080404,len:3860
+entry 0x40080634
+I (35398) boot: ESP-IDF 5.4.0 2nd stage bootloader
+I (35398) boot: compile time Dec 18 2026 11:01:50
+I (35399) boot: Multicore bootloader
+I (35413) boot: chip revision: v0.0
+I (35416) boot.esp32: SPI Speed      : 40MHz
+I (35416) boot.esp32: SPI Mode       : DIO
+I (35417) boot.esp32: SPI Flash Size : 4MB
+I (35428) boot: Enabling RNG early entropy source...
+I (35441) boot: Partition Table:
+I (35441) boot: ## Label            Usage          Type ST Offset   Length
+I (35442) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (35443) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (35444) boot:  2 factory          factory app      00 00 00010000 00100000
+I (35449) boot: End of partition table
+I (35456) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0ce28h ( 52776) map
+I (35480) esp_image: segment 1: paddr=0001ce50 vaddr=3ff80000 size=0001ch (    28) load
+I (35497) esp_image: segment 2: paddr=0001ce74 vaddr=3ffb0000 size=024a8h (  9384) load
+I (35513) esp_image: segment 3: paddr=0001f324 vaddr=40080000 size=00cf4h (  3316) load
+I (35536) esp_image: segment 4: paddr=00020020 vaddr=400d0020 size=211d8h (135640) map
+I (35568) esp_image: segment 5: paddr=00041200 vaddr=40080cf4 size=0e098h ( 57496) load
+I (35635) boot: Loaded app from partition at offset 0x10000
+I (35636) boot: Disabling RNG early entropy source...
+I (35654) cpu_start: Multicore app
+I (8830) cpu_start: Pro cpu start user code
+I (8830) cpu_start: cpu freq: 160000000 Hz
+I (8831) app_init: Application information:
+I (8832) app_init: Project name:     Practica2
+I (8832) app_init: App version:      38b4e18-dirty
+I (8833) app_init: Compile time:     Dec 18 2026 11:01:05
+I (8833) app_init: ELF file SHA256:  3eaf42984...
+I (8834) app_init: ESP-IDF:          5.4.0
+I (8834) efuse_init: Min chip rev:     v0.0
+I (8835) efuse_init: Max chip rev:     v3.99 
+I (8835) efuse_init: Chip rev:         v0.0
+I (8837) heap_init: Initializing. RAM available for dynamic allocation:
+I (8839) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (8839) heap_init: At 3FFB2FC0 len 0002D040 (180 KiB): DRAM
+I (8840) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (8841) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (8841) heap_init: At 4008ED8C len 00011274 (68 KiB): IRAM
+I (8880) spi_flash: detected chip: gd
+I (8894) spi_flash: flash io: dio
+I (8915) main_task: Started on CPU0
+I (8925) main_task: Calling app_main()
+I (8925) STF_P2:main: Starting STF_P2 system
+I (8935) gpio: GPIO[2]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+I (8935) STF_P2:main: State: INIT
+I (9985) STF_P2:comandos: Task Comandos running
+I (9995) STF_P2:telemetria: Task Telemetria running
+I (10135) STF_P2:supervision: [RST] causa=SW arranques=2
+I (10145) STF_P2:supervision: [POST] votador OK
+I (10145) STF_P2:supervision: [POST] comprobador OK
+I (10145) STF_P2:supervision: [POST] crc16 OK
+$TLM,0,EVT,RESET,SW,2*ABDD
+I (10175) STF_P2:supervision: [POST] nvs OK
+I (10175) STF_P2:supervision: [POST] voto_checkpoint OK
+I (10185) STF_P2:supervision: [POST] resultado OK
+$TLM,1,EVT,POST,OK*FED5
+W (10275) STF_P2:checkpoint: [CKP] copia 1 invalida (CRC)
+I (10325) STF_P2:checkpoint: [CKP] copias validas=2/3
+I (10335) STF_P2:checkpoint: [CKP] voto bit a bit=OK
+I (10335) STF_P2:checkpoint: [CKP] reanudando desde muestra 10 (seq=1)
+$TLM,2,EVT,CKP_REANUDA,10,1,2*ADB8
+W (10855) STF_P2:checkpoint: [CKP] copias reparadas
+I (10855) STF_P2:main: starting tasks...
+I (10855) STF_P2:supervisor: Task Supervisor running
+I (10865) STF_P2:main: Done
+W (10865) STF_P2:main: [EST] INIT -> RECOVERY_MODE (reanudacion desde checkpoint) t=2020375 us
+I (10865) STF_P2:task_sensor: Task Sensor running
+W (10865) STF_P2:task_sensor: Sensores SIMULADOS (compilado con STF_SIM_SENSORES)
+I (10855) STF_P2:task_monitor: Task Monitor running
+$TLM,3,EST,INIT,RECOVERY_MODE,reanudacion desde checkpoint*07B7
+I (10865) STF_P2:task_votador: Task Votador running
+I (10885) STF_P2:task_votador: Mascara de votacion: 0x0FC0
+I (10865) STF_P2:task_comprobador: Task Comprobador running
+I (10885) gpio: GPIO[25]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 
+I (10905) gpio: GPIO[15]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 
+I (10905) gpio: GPIO[26]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 
+$TLM,4,LAT,2300,10,RECOVERY_MODE*4E17
+W (11955) STF_P2:task_monitor: RECOVERY_MODE: LSB = 2048 | T = 25.01 C | n = 11
+$TLM,5,EVT,DIAG,0,2077,2079,2067*BCE4
+$TLM,6,MED,2048,25.01,11,RECOVERY_MODE*C530
+$TLM,7,LAT,3400,11,RECOVERY_MODE*82AE
+I (12355) STF_P2:main: [EST] RECOVERY_MODE -> NORMAL_MODE (recuperacion completada) t=3508849 us
+$TLM,8,EST,RECOVERY_MODE,NORMAL_MODE,recuperacion completada*DEF1
+I (12955) STF_P2:task_monitor: NORMAL_MODE: LSB = 2048 | T = 25.01 C | n = 12
+$TLM,9,MED,2048,25.01,12,NORMAL_MODE*4289
+I (13365) STF_P2:comandos: [CMD] !inject wdt
+$TLM,10,EVT,INJECT,wdt*DA03
+$TLM,11,LAT,4531,12,NORMAL_MODE*DFA2
+W (13855) STF_P2:supervisor: [SUP] supervisor colgado (fallo inyectado)
+$TLM,12,LAT,5569,12,NORMAL_MODE*8D8E
+$TLM,13,LAT,6610,12,NORMAL_MODE*7147
+$TLM,14,LAT,7651,12,NORMAL_MODE*8CD9
+$TLM,15,LAT,8690,12,NORMAL_MODE*0FF0
+$TLM,16,LAT,9729,12,NORMAL_MODE*E095
+E (18855) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (18855) task_wdt:  - TASK_SUPERVISOR (CPU 0)
+E (18855) task_wdt:  - IDLE0 (CPU 0)
+E (18855) task_wdt: Tasks currently running:
+E (18855) task_wdt: CPU 0: TASK_SUPERVISOR
+E (18855) task_wdt: CPU 1: IDLE1
+E (18855) task_wdt: Aborting.
+E (18855) task_wdt: Print CPU 0 (current core) backtrace
+
+
+
+
+Backtrace: 0x400d32af:0x3ffc17f0 0x40087f75:0x3ffc1860
+
+
+
+
+ELF file SHA256: 3eaf42984
+
+Rebooting...
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:6276
+load:0x40078000,len:15716
+load:0x40080400,len:4
+ho 8 tail 4 room 4
+load:0x40080404,len:3860
+entry 0x40080634
+I (22106) boot: ESP-IDF 5.4.0 2nd stage bootloader
+I (22106) boot: compile time Dec 18 2026 11:01:50
+I (22106) boot: Multicore bootloader
+I (22118) boot: chip revision: v0.0
+I (22120) boot.esp32: SPI Speed      : 40MHz
+I (22121) boot.esp32: SPI Mode       : DIO
+I (22121) boot.esp32: SPI Flash Size : 4MB
+I (22128) boot: Enabling RNG early entropy source...
+I (22138) boot: Partition Table:
+I (22139) boot: ## Label            Usage          Type ST Offset   Length
+I (22139) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (22140) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (22140) boot:  2 factory          factory app      00 00 00010000 00100000
+I (22145) boot: End of partition table
+I (22151) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0ce28h ( 52776) map
+I (22169) esp_image: segment 1: paddr=0001ce50 vaddr=3ff80000 size=0001ch (    28) load
+I (22182) esp_image: segment 2: paddr=0001ce74 vaddr=3ffb0000 size=024a8h (  9384) load
+I (22195) esp_image: segment 3: paddr=0001f324 vaddr=40080000 size=00cf4h (  3316) load
+I (22209) esp_image: segment 4: paddr=00020020 vaddr=400d0020 size=211d8h (135640) map
+I (22232) esp_image: segment 5: paddr=00041200 vaddr=40080cf4 size=0e098h ( 57496) load
+I (22277) boot: Loaded app from partition at offset 0x10000
+I (22278) boot: Disabling RNG early entropy source...
+I (22292) cpu_start: Multicore app
+I (22312) cpu_start: Pro cpu start user code
+I (22313) cpu_start: cpu freq: 160000000 Hz
+I (22313) app_init: Application information:
+I (22314) app_init: Project name:     Practica2
+I (22314) app_init: App version:      38b4e18-dirty
+I (22315) app_init: Compile time:     Dec 18 2026 11:01:05
+I (22315) app_init: ELF file SHA256:  3eaf42984...
+I (22316) app_init: ESP-IDF:          5.4.0
+I (22316) efuse_init: Min chip rev:     v0.0
+I (22316) efuse_init: Max chip rev:     v3.99 
+I (22317) efuse_init: Chip rev:         v0.0
+I (22318) heap_init: Initializing. RAM available for dynamic allocation:
+I (22319) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (22320) heap_init: At 3FFB2FC0 len 0002D040 (180 KiB): DRAM
+I (22320) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (22321) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (22321) heap_init: At 4008ED8C len 00011274 (68 KiB): IRAM
+I (22351) spi_flash: detected chip: gd
+I (22355) spi_flash: flash io: dio
+I (22369) main_task: Started on CPU0
+I (22379) main_task: Calling app_main()
+I (22379) STF_P2:main: Starting STF_P2 system
+I (22379) gpio: GPIO[2]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+I (22389) STF_P2:main: State: INIT
+I (23109) STF_P2:comandos: Task Comandos running
+I (23119) STF_P2:telemetria: Task Telemetria running
+I (23249) STF_P2:supervision: [RST] causa=TASK_WDT arranques=3
+I (23259) STF_P2:supervision: [POST] votador OK
+I (23259) STF_P2:supervision: [POST] comprobador OK
+I (23259) STF_P2:supervision: [POST] crc16 OK
+$TLM,0,EVT,RESET,TASK_WDT,3*4354
+I (23299) STF_P2:supervision: [POST] nvs OK
+I (23299) STF_P2:supervision: [POST] voto_checkpoint OK
+I (23309) STF_P2:supervision: [POST] resultado OK
+$TLM,1,EVT,POST,OK*FED5
+I (23449) STF_P2:checkpoint: [CKP] copias validas=3/3
+I (23449) STF_P2:checkpoint: [CKP] voto bit a bit=OK
+I (23449) STF_P2:checkpoint: [CKP] reanudando desde muestra 10 (seq=1)
+I (23459) STF_P2:main: starting tasks...
+I (23459) STF_P2:supervisor: Task Supervisor running
+I (23459) STF_P2:main: Done
+I (23459) STF_P2:task_sensor: Task Sensor running
+W (23459) STF_P2:main: [EST] INIT -> RECOVERY_MODE (reanudacion desde checkpoint) t=1139949 us
+I (23459) STF_P2:task_monitor: Task Monitor running
+I (23459) STF_P2:task_comprobador: Task Comprobador running
+$TLM,2,EVT,CKP_REANUDA,10,1,3*BD99
+$TLM,3,EST,INIT,RECOVERY_MODE,reanudacion desde checkpoint*07B7
+I (23459) STF_P2:task_votador: Task Votador running
+I (23489) STF_P2:task_votador: Mascara de votacion: 0x0FC0
+W (23469) STF_P2:task_sensor: Sensores SIMULADOS (compilado con STF_SIM_SENSORES)
+I (23499) gpio: GPIO[25]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 
+I (23499) gpio: GPIO[15]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 
+I (23499) gpio: GPIO[26]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 
+$TLM,4,LAT,1935,10,RECOVERY_MODE*8465
+W (24569) STF_P2:task_monitor: RECOVERY_MODE: LSB = 2048 | T = 25.01 C | n = 11
+$TLM,5,EVT,DIAG,0,2071,2074,2075*1020
+$TLM,6,MED,2048,25.01,11,RECOVERY_MODE*C530
+I (24959) STF_P2:main: [EST] RECOVERY_MODE -> NORMAL_MODE (recuperacion completada) t=2633741 us
+$TLM,7,EST,RECOVERY_MODE,NORMAL_MODE,recuperacion completada*1CF3
+$TLM,8,LAT,3175,11,NORMAL_MODE*97C3
+I (25559) STF_P2:task_monitor: NORMAL_MODE: LSB = 2048 | T = 25.01 C | n = 12
+$TLM,9,MED,2048,25.01,12,NORMAL_MODE*4289
+I (26559) STF_P2:task_monitor: NORMAL_MODE: LSB = 2048 | T = 25.01 C | n = 13
+$TLM,10,MED,2048,25.01,13,NORMAL_MODE*9658
+$TLM,11,LAT,4246,13,NORMAL_MODE*7025
+I (27569) STF_P2:task_monitor: NORMAL_MODE: LSB = 2048 | T = 25.01 C | n = 14
+$TLM,12,MED,2048,25.01,14,NORMAL_MODE*5023
+$TLM,13,LAT,5255,14,NORMAL_MODE*17F5
