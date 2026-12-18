@@ -1,0 +1,47 @@
+[
+  {
+    "rotulo": "Arranque: causa del reinicio, test de arranque (POST) y NORMAL_MODE",
+    "orden": null,
+    "posicion": 2888
+  },
+  {
+    "rotulo": "Avería en el sensor 2: el votador la enmascara y se pasa a DEGRADED_MODE",
+    "orden": "!inject s2",
+    "posicion": 4803
+  },
+  {
+    "rotulo": "Se repara el sensor 2: el sistema vuelve a NORMAL_MODE",
+    "orden": "!inject s2",
+    "posicion": 5684
+  },
+  {
+    "rotulo": "Bit invertido en un cálculo: el dúplex temporal lo detecta y lo corrige",
+    "orden": "!inject bitflip",
+    "posicion": 6673
+  },
+  {
+    "rotulo": "El votador se cuelga: el supervisor lo detecta por los latidos y lo reinicia",
+    "orden": "!inject votador_cuelga",
+    "posicion": 7360
+  },
+  {
+    "rotulo": "Se estropea una de las tres copias del checkpoint",
+    "orden": "!inject ckpt_corrupto 1",
+    "posicion": 9040
+  },
+  {
+    "rotulo": "Reinicio: se votan las tres copias, se repara la dañada y se continúa la cuenta",
+    "orden": "!inject reset",
+    "posicion": 9440
+  },
+  {
+    "rotulo": "El supervisor se atasca: el watchdog del chip reinicia el ESP32",
+    "orden": "!inject wdt",
+    "posicion": 14783
+  },
+  {
+    "rotulo": "Tras el reinicio por watchdog, el sistema se recupera solo",
+    "orden": null,
+    "posicion": 19182
+  }
+]
